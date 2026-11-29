@@ -54,6 +54,16 @@ From the ISA-101 standard for process control displays:
 
 Destructive or physical actions: confirmation that names the device and the action; primary action on the start side; minimum 44 × 44 px target; 8 px minimum gap between adjacent targets.
 
+## 4b. List screens (default pattern)
+
+- **Search collapsed by default:** a header icon opens an inline field in place of the title; closing clears it. No permanent search box on top of a list.
+- **Filters in one sheet:** a single "Filter" header button with an active-count badge opens a bottom sheet; active filters show as one summary row with clear-all. No horizontal chip strips.
+- **One segmented control at most** for the primary split, defaulting to what needs action (e.g. "open" orders).
+- **Two-line rows:** title + amount, then muted meta. A status pill only when something is outstanding; completed items carry no badges.
+- Header actions must fit at 360 px: labelled add button, icon-only search/filter with accessible names.
+
+(Owner feedback on online-store, 2026-11-29: "orders are chaotic and confusing; the search suggestion bar on every page should be collapsible.")
+
 ## 5. State gallery (frontend-developer)
 
 Build `app/app/(dev)/gallery/page.tsx` (route `/gallery`) that renders every key component in **every state from section 4** with fixture data, grouped and labelled, plus each main screen in its main states via `?state=` (e.g. `/devices/demo?state=offline`). Exclude it from production with an env check (`notFound()` unless `NEXT_PUBLIC_ENABLE_GALLERY === "1"`; set it in Preview/CI only).
