@@ -4,10 +4,26 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      firmware: ${{ steps.d.outputs.firmware }}
+      sim: ${{ steps.d.outputs.sim }}
+      app: ${{ steps.d.outputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          echo "firmware=$([ -f firmware/platformio.ini ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "sim=$([ -f sim/wokwi.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "app=$([ -f app/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   firmware:
-    if: ${{ hashFiles('firmware/platformio.ini') != '' }}
+    needs: detect
+    if: needs.detect.outputs.firmware == 'true'
     runs-on: ubuntu-latest
     env:
       WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
@@ -33,13 +49,16 @@ jobs:
         working-directory: firmware
         run: pio run -e sim
       - name: Wokwi simulation
-        if: ${{ hashFiles('sim/wokwi.toml') != '' && env.WOKWI_CLI_TOKEN != '' }}
+        if: needs.detect.outputs.sim == 'true' && env.WOKWI_CLI_TOKEN != ''
         uses: wokwi/wokwi-ci-action@v1
         with:
           token: ${{ secrets.WOKWI_CLI_TOKEN }}
           path: sim
           timeout: 30000
           scenario: scenarios/smoke.yaml
+      - name: Simulation skipped notice
+        if: needs.detect.outputs.sim != 'true' || env.WOKWI_CLI_TOKEN == ''
+        run: echo "::warning::Wokwi simulation NOT run (no sim/wokwi.toml or no WOKWI_CLI_TOKEN secret)"
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
@@ -47,7 +66,8 @@ jobs:
           path: firmware/.pio/build/device/firmware.bin
 
   app:
-    if: ${{ hashFiles('app/package.json') != '' }}
+    needs: detect
+    if: needs.detect.outputs.app == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:

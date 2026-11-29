@@ -29,3 +29,8 @@ Next.js App Router, TypeScript `strict`, Tailwind, Supabase JS client, PWA (mani
 
 ## Reply to the orchestrator
 Routes, components, which UX states are implemented, anything blocked.
+
+## Skills (read before starting)
+- `.claude/skills/arabic-rtl-ui/SKILL.md`
+
+Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.

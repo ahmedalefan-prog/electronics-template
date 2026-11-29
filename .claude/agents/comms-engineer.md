@@ -25,3 +25,8 @@ Also write JSON Schema files in `docs/schemas/` so backend and tests can validat
 
 ## Reply to the orchestrator
 Message count, any decision that affects backend or firmware, risks (bandwidth, power, coverage).
+
+## Skills (read before starting)
+- `.claude/skills/ota-rollback/SKILL.md`
+
+Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.

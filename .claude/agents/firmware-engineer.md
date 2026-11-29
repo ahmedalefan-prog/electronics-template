@@ -38,3 +38,11 @@ test/test_<module>/   Unity tests runnable with `pio test -e native`
 
 ## Reply to the orchestrator
 Files changed, build sizes, test results, anything you could not verify without real hardware.
+
+## Skills (read before starting)
+- `.claude/skills/platformio-project/SKILL.md`
+- `.claude/skills/ota-rollback/SKILL.md`
+- `.claude/skills/mcu-reference/SKILL.md`
+- `.claude/skills/wokwi-simulation/SKILL.md`
+
+Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.

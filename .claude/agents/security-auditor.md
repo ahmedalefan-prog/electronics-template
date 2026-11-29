@@ -33,3 +33,8 @@ Each finding: ID, Severity (BLOCKER/MAJOR/MINOR), Location (file:line), Descript
 
 ## Reply to the orchestrator
 Counts by severity and the BLOCKER/MAJOR list.
+
+## Skills (read before starting)
+- `.claude/skills/ota-rollback/SKILL.md`
+
+Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.

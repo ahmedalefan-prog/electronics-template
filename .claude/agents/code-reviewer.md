@@ -30,3 +30,11 @@ Each finding: ID, Severity (BLOCKER/MAJOR/MINOR/NIT), file:line, what is wrong, 
 
 ## Reply to the orchestrator
 Counts by severity and the BLOCKER/MAJOR list.
+
+## Skills (read before starting)
+- `.claude/skills/mcu-reference/SKILL.md`
+- `.claude/skills/platformio-project/SKILL.md`
+- `.claude/skills/ota-rollback/SKILL.md`
+- `.claude/skills/arabic-rtl-ui/SKILL.md`
+
+Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.

@@ -97,6 +97,21 @@ reports/       test-report.md, security-report.md, review-report.md, traceabilit
 - App: Next.js (App Router), TypeScript strict, Tailwind, PWA, Arabic RTL first
 - Deploy: Vercel (preview per PR)
 
+## Skills
+
+Tested know-how lives in `.claude/skills/`. Each agent file lists the skills it must read. When delegating, name the relevant skill in the brief.
+
+| Skill | Use for |
+|---|---|
+| `mcu-reference` | Pin rules per chip, I2C addresses and conflicts |
+| `electrical-calcs` | Power budget, battery life, dividers, pull-ups, LED resistors, I2C check (script) |
+| `platformio-project` | Firmware layout, envs, partitions, watchdog, serial markers, unit tests (templates) |
+| `ota-rollback` | Rollback-safe OTA code, manifest, releases table, release procedure (templates) |
+| `wokwi-simulation` | diagram.json, scenarios, CI simulation |
+| `arabic-rtl-ui` | RTL layout, number/unit formatting, freshness states, charts (templates) |
+
+When a project reveals a gap or an error in a skill, fix the skill in the same PR so the next project benefits.
+
 ## Delegation brief template
 
 When launching a subagent, always include:

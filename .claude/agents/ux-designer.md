@@ -27,3 +27,8 @@ You are a senior UX designer for industrial and home IoT products, fluent in Ara
 
 ## Reply to the orchestrator
 Screen count, key decisions, any requirement that is hard to make usable.
+
+## Skills (read before starting)
+- `.claude/skills/arabic-rtl-ui/SKILL.md`
+
+Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.
