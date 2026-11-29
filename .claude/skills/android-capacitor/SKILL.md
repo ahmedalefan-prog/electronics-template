@@ -12,11 +12,13 @@ Verified in CI (2026-11-29): Next.js 16.4 static export + Capacitor 8.6.3 (minSd
 ## 1. Rules for `app/` (frontend-developer and mobile-developer)
 
 The Android app bundles static files; there is no Node server on the phone.
-- `next.config.ts`: `output: "export"`, `images: { unoptimized: true }`, `trailingSlash: true` (see `templates/next.config.ts`).
+- `next.config.ts`: start from `templates/next.config.ts` — `output: "export"`, `images: { unoptimized: true }`, `trailingSlash: true`, **and the `turbopack.rules` entry for `@tailwindcss/turbopack`**. Next.js 16 + Tailwind v4 needs that loader; without it the build succeeds but ships an app with no styles (this happened on 2026-11-29: plain text on the real phone). Merge settings into the scaffolded file; never overwrite it blindly.
+- `app/globals.css`: replace the scaffold's file with `templates/globals.css`. The scaffold puts `body { background … }` outside any layer and switches to dark colours by `prefers-color-scheme`; unlayered rules beat every Tailwind utility, so the app's own palette is ignored on phones in dark mode.
+- After `npm run build`, the screenshot script's `styles-missing` check must pass (it counts loaded CSS rules).
 - **Not allowed:** API routes (`app/api`), Server Actions, `cookies()`/`headers()`, middleware-based auth, ISR, dynamic routes without `generateStaticParams`. All server logic goes to Supabase (RLS + Edge Functions).
 - Auth with the Supabase JS client in the browser (PKCE); session stored by the client.
 - Dynamic data loads client-side (`"use client"` + Supabase/Realtime). Device detail pages use a query param (`/device/?id=…`) instead of dynamic segments.
-- Safe areas: `viewport-fit=cover` and `env(safe-area-inset-*)` padding on headers and bottom bars.
+- Safe areas: Android 15+ draws the app edge-to-edge, under the status bar. Use `viewport-fit: "cover"` in the Next.js `viewport` export, keep `SystemBars.insetsHandling: "css"` in `capacitor.config.ts` (injects `--safe-area-inset-*`, also on old WebViews), and use the `pt-safe` / `pb-safe` utilities from `templates/globals.css` on the top and bottom containers.
 - Links between pages use `next/link`; no absolute URLs to the web domain inside the app.
 
 ## 2. Setup (once per project)
@@ -26,6 +28,8 @@ cd app
 npm i @capacitor/core @capacitor/app
 npm i -D @capacitor/cli @capacitor/android
 cp ../.claude/skills/android-capacitor/templates/capacitor.config.ts .
+cp ../.claude/skills/android-capacitor/templates/globals.css app/globals.css
+# merge templates/next.config.ts into next.config.ts (keep the turbopack rule)
 npm run build && npx cap add android && npx cap sync android
 ```
 Commit the generated `app/android/` folder (it is source, not a build output). Its own `.gitignore` excludes build files.
@@ -82,6 +86,8 @@ Real-device test list (test-engineer writes results in `reports/test-report.md` 
 ## 7. Review checklist
 
 - [ ] `next build` with `output: "export"` succeeds; no API routes / Server Actions
+- [ ] Built CSS contains the utilities (screenshot script: no `styles-missing`); app looks the same with the phone in dark mode
+- [ ] Header clear of the status bar on a real Android 15+ phone
 - [ ] `npx cap sync android` run after the last web change
 - [ ] Every native call guarded by `isNativePlatform()` with a web fallback
 - [ ] Only required permissions; Arabic rationale shown before each system prompt

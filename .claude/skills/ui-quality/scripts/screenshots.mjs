@@ -54,6 +54,22 @@ function inspectPage(minTarget) {
       issues.push({ check: "accessible-name", detail: `${describe(el)} has no accessible name` });
     }
   }
+  // A page whose stylesheet failed to build or load still renders text, so it can look "fine" to a build check.
+  const countRules = (list) => {
+    let n = 0;
+    for (const rule of list) n += 1 + (rule.cssRules ? countRules(rule.cssRules) : 0); // @layer/@media nest rules
+    return n;
+  };
+  let cssRules = 0;
+  for (const sheet of document.styleSheets) {
+    try {
+      cssRules += countRules(sheet.cssRules);
+    } catch {
+      /* cross-origin sheet: cannot count, assume present */
+      cssRules += 1000;
+    }
+  }
+  if (cssRules < 100) issues.push({ check: "styles-missing", detail: `only ${cssRules} CSS rules loaded — utility CSS was not generated or not loaded` });
   for (const img of document.querySelectorAll("img")) {
     if (visible(img) && !img.hasAttribute("alt")) issues.push({ check: "img-alt", detail: img.src.slice(-60) });
   }

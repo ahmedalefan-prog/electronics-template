@@ -73,6 +73,7 @@ node ../.claude/skills/ui-quality/scripts/screenshots.mjs \
 - interactive targets smaller than 44 × 44 px
 - images without `alt`, icon buttons without accessible name
 - console errors
+- styles actually loaded (fewer than 100 CSS rules = unstyled build)
 
 It writes PNGs, `checks.json`, and `reports/screenshots/index.md` (images embedded, viewable on GitHub from a phone). Exit code 1 if any check fails.
 
