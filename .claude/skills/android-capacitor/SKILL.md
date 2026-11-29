@@ -80,7 +80,10 @@ Real-device test list (test-engineer writes results in `reports/test-report.md` 
 
 ## 5b. In-house native plugins and window security
 
-- Kotlin plugin code lives under `app/android/app/src/main/java/<appId path>/plugins/`; only the TypeScript wrapper goes in `app/lib/native/`.
+- In-house plugins: register them in `MainActivity.onCreate` with `registerPlugin(X.class)` **before** `super.onCreate`. Java is fine (Capacitor's template has no Kotlin plugin; add it to gradle before writing Kotlin).
+- `@capacitor-community/sqlite` appends `SQLite.db` to the database name (`boutique` → `boutiqueSQLite.db`).
+- Disable Android cloud backup of app data: `allowBackup="false"`, `fullBackupContent="false"`, and `dataExtractionRules` excluding all domains.
+- Native plugin code lives under `app/android/app/src/main/java/<appId path>/plugins/`; only the TypeScript wrapper goes in `app/lib/native/`.
 - App-switcher thumbnail: Android 13+ `setRecentsScreenshotEnabled(false)` hides it without blocking the owner's screenshots; `FLAG_SECURE` blocks both — choose per project and record it.
 - App-open lock: BiometricPrompt with device-credential fallback uses the phone's enrolled biometrics; any enrolled fingerprint opens the app — tell the owner.
 
