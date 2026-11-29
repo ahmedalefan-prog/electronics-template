@@ -39,6 +39,8 @@ The prototype is built **inside `app/`** as real Next.js routes with fixture dat
 - Every screen in `docs/sitemap.md` exists and is reachable; every main journey in `docs/user-flows.md` can be clicked end to end.
 - Data from `app/lib/fixtures/` — realistic Arabic names, prices, readings; enough rows to feel real (e.g. 40 products, 3 devices with live-moving readings driven by a timer).
 - Forms validate and "save" to memory only; nothing talks to a backend yet.
+- **No placeholder pages and no fake buttons for phone features.** Every screen in the sitemap is built; camera scanning, sharing and other phone capabilities work for real in the APK. Only hardware not chosen yet may be simulated, and it is labelled as such. Owners judge an unfinished-looking prototype as an unfinished product (online-store, 2026-11-29).
+- Every list screen shows its add action in the header; never only behind a global create menu.
 - A thin fixed banner on every page: "نموذج تجريبي — البيانات وهمية".
 - Neutral styling (system font, greys, one accent) — layout, content and flow are being judged, not colours. Visual direction comes after the freeze.
 - Electronics: simulate the device in the browser (readings drift, an alarm triggers after 30 s, the device goes offline on a button) so the user sees how the system behaves, not just static numbers.
