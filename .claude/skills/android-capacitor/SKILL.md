@@ -87,7 +87,8 @@ Real-device test list (test-engineer writes results in `reports/test-report.md` 
 ## 7. Review checklist
 
 - [ ] `next build` with `output: "export"` succeeds; no API routes / Server Actions
-- [ ] Built CSS contains the utilities (screenshot script: no `styles-missing`); app looks the same with the phone in dark mode
+- [ ] Built CSS contains the utilities (screenshot script: no `styles-missing`)
+- [ ] Dark mode: either the app has dark tokens (System / Light / Dark setting, `color-scheme` set explicitly in both) or it pins `color-scheme: light` — never leave the WebView to auto-darken
 - [ ] Header clear of the status bar on a real Android 15+ phone
 - [ ] `npx cap sync android` run after the last web change
 - [ ] Every native call guarded by `isNativePlatform()` with a web fallback
