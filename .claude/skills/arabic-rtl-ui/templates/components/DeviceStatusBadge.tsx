@@ -2,7 +2,7 @@ import { formatRelative } from "@/lib/format";
 import { FRESHNESS_LABEL_AR, type Freshness } from "@/lib/freshness";
 
 const STYLE: Record<Freshness, string> = {
-  live: "bg-green-50 text-green-700 ring-green-600/30",
+  live: "bg-white text-slate-700 ring-slate-300", // ISA-101: normal stays neutral; the dot carries the signal
   stale: "bg-amber-50 text-amber-700 ring-amber-500/40",
   offline: "bg-slate-100 text-slate-600 ring-slate-400/40",
   unknown: "bg-slate-100 text-slate-600 ring-slate-400/40",

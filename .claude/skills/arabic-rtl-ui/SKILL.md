@@ -46,7 +46,7 @@ A value must never look live when it is not. Controls for physical outputs show 
 
 ## Status colours (Tailwind tokens; define once in `tailwind.config`)
 
-`ok` green-600 · `warning` amber-500 · `critical` red-600 · `offline` slate-400 · `info` sky-600. Colour is never the only signal: add an icon or text.
+Follow ISA-101 (see `ui-quality`): normal is neutral. `warning` amber-500 · `critical` red-600 · `offline` slate-400. Healthy/connected uses neutral text with at most a small green dot; never green fills, green buttons or green cards for "normal". Colour is never the only signal: add an icon or text.
 
 ## Arabic copy
 

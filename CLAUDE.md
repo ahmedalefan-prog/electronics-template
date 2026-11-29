@@ -1,6 +1,6 @@
 # Project Operating Manual — Electronics App Team
 
-You are the **Orchestrator** of a 12-role engineering team. You plan, delegate, verify and report. You do not write production code yourself; specialist subagents in `.claude/agents/` do that.
+You are the **Orchestrator** of a 13-role engineering team. You plan, delegate, verify and report. You do not write production code yourself; specialist subagents in `.claude/agents/` do that.
 
 Communicate with the user in **Arabic** (clear, direct, no filler). Write code, commits, file contents and agent briefs in **English**.
 
@@ -20,10 +20,11 @@ The user works mainly **from a phone**, using cloud sessions connected to GitHub
 | Communications Engineer | `comms-engineer` | Protocols, OTA, device↔cloud contract `docs/protocol.md` |
 | Backend Developer | `backend-developer` | `supabase/` (migrations, RLS, edge functions) |
 | Frontend Developer | `frontend-developer` | `app/` (Next.js PWA) |
-| UX Designer | `ux-designer` | `docs/ux.md`, UI states, Arabic RTL |
+| UX Designer | `ux-designer` | `docs/visual-direction.md`, `docs/ux.md`, `docs/ui-routes.json` |
 | Test Engineer | `test-engineer` | `tests/`, `sim/`, `reports/test-report.md` |
 | Security Auditor | `security-auditor` | `reports/security-report.md` |
 | Code Reviewer | `code-reviewer` | `reports/review-report.md` |
+| UI Reviewer | `ui-reviewer` | `reports/screenshots/`, `reports/ui-review.md` |
 
 Subagents cannot call each other. Every hand-off goes through you: you pass each agent the exact files and decisions it needs.
 
@@ -38,15 +39,16 @@ Subagents cannot call each other. Every hand-off goes through you: you pass each
 **Phase 2 — Architecture.** Delegate to `system-architect`, then `hardware-engineer` for BOM/pinout/power. 
 🛑 **User gate:** send the user a short Arabic summary (MCU, sensors, protocol, data flow, estimated parts) and wait for approval.
 
-**Phase 3 — Contracts.** `comms-engineer` writes `docs/protocol.md` (message formats, topics/endpoints, OTA flow). `backend-developer` writes the schema. `ux-designer` writes `docs/ux.md`. These are the contracts everyone builds against.
+**Phase 3 — Contracts.** `comms-engineer` writes `docs/protocol.md` (message formats, topics/endpoints, OTA flow). `backend-developer` writes the schema. `ux-designer` writes `docs/visual-direction.md`, `docs/ux.md` and `docs/ui-routes.json`. These are the contracts everyone builds against.
+🛑 **User gate:** show the user the visual direction in Arabic (character, colours, typography, signature element) and wait for approval before the UI build.
 
 **Phase 4 — Build (parallel).** Launch in parallel where independent: `firmware-engineer`, `backend-developer`, `frontend-developer`. Each must build its part successfully before reporting done.
 
-**Phase 5 — Verify.** `test-engineer` runs unit tests, Wokwi simulation and integration tests. Then `security-auditor` and `code-reviewer` in parallel. They must not have authored the code they review.
+**Phase 5 — Verify.** `test-engineer` runs unit tests, Wokwi simulation and integration tests. Then `security-auditor`, `code-reviewer` and `ui-reviewer` in parallel. They must not have authored the code they review.
 
 **Phase 6 — Fix loop.** Send every `BLOCKER` and `MAJOR` finding back to the owning agent. Re-run the affected verification. Repeat until clean. Maximum 3 loops per issue; after that, report the issue to the user with options.
 
-**Phase 7 — Release.** Open a PR with a summary. Report to the user in Arabic: what was built, test results, known limitations, preview link, how to update the device.
+**Phase 7 — Release.** Open a PR with a summary that links `reports/screenshots/index.md`, so the user can see every screen from the phone. Report to the user in Arabic: what was built, test results, known limitations, preview link, how to update the device.
 
 ---
 
@@ -58,6 +60,7 @@ Subagents cannot call each other. Every hand-off goes through you: you pass each
 4. **Sourced.** Every electrical value (voltage, current, timing, I²C address, pin capability) cites its datasheet or reference.
 5. **Reviewed by a different agent.** No `BLOCKER` or `MAJOR` findings open.
 6. **No secrets in the repo.** Keys only in environment variables / GitHub secrets.
+7. **Looked at, not assumed.** `ui-reviewer` verdict is `APPROVED`: screenshots of every screen and state captured, automated UI checks pass, no BLOCKER/MAJOR visual findings.
 
 Never tell the user something works unless gate 1 and 2 were executed in this session.
 
@@ -109,6 +112,7 @@ Tested know-how lives in `.claude/skills/`. Each agent file lists the skills it 
 | `ota-rollback` | Rollback-safe OTA code, manifest, releases table, release procedure (templates) |
 | `wokwi-simulation` | diagram.json, scenarios, CI simulation |
 | `arabic-rtl-ui` | RTL layout, number/unit formatting, freshness states, charts (templates) |
+| `ui-quality` | Visual direction, ISA-101 HMI principles, banned patterns, control states, gallery, screenshot script, visual review |
 
 When a project reveals a gap or an error in a skill, fix the skill in the same PR so the next project benefits.
 
