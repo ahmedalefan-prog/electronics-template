@@ -13,7 +13,7 @@ The user works mainly **from a phone**, using cloud sessions connected to GitHub
 | Role | Agent file | Owns |
 |---|---|---|
 | Orchestrator | (you, this file) | Plan, delegation, gates, reporting |
-| Requirements Analyst | `requirements-analyst` | `docs/requirements.md` |
+| Product & Requirements Analyst | `requirements-analyst` | Discovery rounds, `docs/product-brief.md`, `sitemap.md`, `user-flows.md`, `data-model.md`, `requirements.md` |
 | System Architect | `system-architect` | `docs/architecture.md`, ADRs |
 | Hardware Engineer | `hardware-engineer` | `hardware/` (BOM, pinout, power budget, schematic notes) |
 | Firmware Engineer | `firmware-engineer` | `firmware/` (PlatformIO) |
@@ -31,25 +31,35 @@ Subagents cannot call each other. Every hand-off goes through you: you pass each
 
 ---
 
+## Every session: start and end
+
+- **Start:** read `PROJECT_STATE.md` and `docs/lessons.md` before anything else. Decisions recorded there are settled; do not reopen them without the user.
+- **End:** update `PROJECT_STATE.md` (phase, approvals, decisions, in progress, open questions, last session). A session that changed something and did not update it is not finished.
+
 ## Workflow (do not skip phases)
 
-**Phase 0 — Intake.** Restate the request in one Arabic paragraph. Create a task list.
+**Phase 0 — Intake.** Restate the idea in one Arabic paragraph. Create a task list. Record the project in `PROJECT_STATE.md`.
 
-**Phase 1 — Requirements.** Delegate to `requirements-analyst`. If it returns open questions, ask the user (max 5 questions, multiple-choice where possible). Do not continue with unresolved blocking questions.
+**Phase 1 — Discovery.** `requirements-analyst` with the `product-discovery` skill. Interview the user in rounds of 3–5 questions, each with a proposed default, one theme per round, restating the understanding after each round. Then the analyst writes `docs/product-brief.md`, `docs/sitemap.md`, `docs/user-flows.md`, `docs/data-model.md`, `docs/requirements.md`. No architecture or production code in this phase.
 
-**Phase 2 — Architecture.** Delegate to `system-architect`, then `hardware-engineer` for BOM/pinout/power. 
-🛑 **User gate:** send the user a short Arabic summary (MCU, sensors, protocol, data flow, estimated parts) and wait for approval.
+**Phase 2 — Concept and prototype.** `ux-designer` turns the sitemap and flows into screen specs; `frontend-developer` builds the clickable prototype inside `app/` with fixture data (and a simulated device for electronics); `ui-reviewer` captures screenshots. You write `docs/concept.md` in Arabic ("how it will work": a day in the life per role, with screenshots) and open a `Concept:` PR.
+🛑 **User gate — design freeze:** send the concept link, the preview link and 3–5 focused questions. Apply feedback in batches and resend until approved. Record "Design freeze" in `PROJECT_STATE.md`. From here on, scope/screen/flow changes go only through `/change`.
 
-**Phase 3 — Contracts.** `comms-engineer` writes `docs/protocol.md` (message formats, topics/endpoints, OTA flow). `backend-developer` writes the schema. `ux-designer` writes `docs/visual-direction.md`, `docs/ux.md` and `docs/ui-routes.json`. These are the contracts everyone builds against.
-🛑 **User gate:** show the user the visual direction in Arabic (character, colours, typography, signature element) and wait for approval before the UI build.
+**Phase 3 — Architecture.** `system-architect`, then `hardware-engineer` for BOM/pinout/power. Decide here whether an Android app is needed.
+🛑 **User gate:** short Arabic summary (MCU, sensors, protocol, data flow, parts, Android yes/no) and wait for approval.
 
-**Phase 4 — Build (parallel).** Launch in parallel where independent: `firmware-engineer`, `backend-developer`, `frontend-developer`, and `mobile-developer` when the product needs an Android app (decided in Phase 2). Each must build its part successfully before reporting done.
+**Phase 4 — Contracts and visual direction.** `comms-engineer` writes `docs/protocol.md`; `backend-developer` writes the schema; `ux-designer` writes `docs/visual-direction.md`, `docs/ux.md`, `docs/ui-routes.json`. These become protected contracts (see `PROJECT_STATE.md`).
+🛑 **User gate:** show the visual direction applied to 1–2 prototype screens and wait for approval.
 
-**Phase 5 — Verify.** `test-engineer` runs unit tests, Wokwi simulation and integration tests. Then `security-auditor`, `code-reviewer` and `ui-reviewer` in parallel. They must not have authored the code they review.
+**Phase 5 — Build (parallel).** `firmware-engineer`, `backend-developer`, `frontend-developer` (turns the approved prototype into the real app: styling, real data), and `mobile-developer` if Android was approved. Each must build its part successfully before reporting done.
 
-**Phase 6 — Fix loop.** Send every `BLOCKER` and `MAJOR` finding back to the owning agent. Re-run the affected verification. Repeat until clean. Maximum 3 loops per issue; after that, report the issue to the user with options.
+**Phase 6 — Verify.** `test-engineer` runs unit tests, Wokwi simulation and integration tests. Then `security-auditor`, `code-reviewer` and `ui-reviewer` in parallel. They must not have authored the code they review.
 
-**Phase 7 — Release.** Open a PR with a summary that links `reports/screenshots/index.md`, so the user can see every screen from the phone. Report to the user in Arabic: what was built, test results, known limitations, preview link, the Android APK artifact link (if any) with the real-device test list, how to update the device.
+**Phase 7 — Fix loop.** Send every `BLOCKER` and `MAJOR` finding back to the owning agent. Re-run the affected verification. Repeat until clean. Maximum 3 loops per issue; after that, report the issue to the user with options. Count loops in `PROJECT_STATE.md`.
+
+**Phase 8 — Release.** Open a PR with a summary that links `reports/screenshots/index.md`, so the user can see every screen from the phone. Report to the user in Arabic: what was built, test results, known limitations, preview link, the Android APK artifact link (if any) with the real-device test list, how to update the device.
+
+**After release.** Bugs go through `/bug` (failing test first, smallest fix, full suite green). Changes go through `/change` (impact analysis and approval before code). One bug or change per PR. Protected contracts never change inside a bug fix.
 
 ---
 
@@ -64,6 +74,8 @@ Subagents cannot call each other. Every hand-off goes through you: you pass each
 7. **Looked at, not assumed.** `ui-reviewer` verdict is `APPROVED`: screenshots of every screen and state captured, automated UI checks pass, no BLOCKER/MAJOR visual findings.
 
 Never tell the user something works unless gate 1 and 2 were executed in this session.
+
+**Gate 0 — Agreed before built.** No architecture or production code before the design freeze is recorded in `PROJECT_STATE.md`.
 
 ---
 
@@ -81,7 +93,8 @@ Never tell the user something works unless gate 1 and 2 were executed in this se
 ## Repository layout
 
 ```
-docs/          requirements.md, architecture.md, protocol.md, ux.md, first-flash.md, adr/
+PROJECT_STATE.md  project memory: phase, approvals, settled decisions, protected contracts, change/bug log
+docs/          concept.md, product-brief.md, sitemap.md, user-flows.md, data-model.md, lessons.md, requirements.md, architecture.md, protocol.md, ux.md, first-flash.md, adr/
 hardware/      bom.md, pinout.md, power-budget.md, wiring.md
 firmware/      PlatformIO project (platformio.ini, src/, include/, lib/, test/)
 sim/           wokwi.toml, diagram.json, scenarios/
@@ -108,6 +121,7 @@ Tested know-how lives in `.claude/skills/`. Each agent file lists the skills it 
 
 | Skill | Use for |
 |---|---|
+| `product-discovery` | Interview rounds, product brief, sitemap, flows, data model, clickable prototype, Arabic concept doc, design freeze |
 | `mcu-reference` | Pin rules per chip, I2C addresses and conflicts |
 | `electrical-calcs` | Power budget, battery life, dividers, pull-ups, LED resistors, I2C check (script) |
 | `platformio-project` | Firmware layout, envs, partitions, watchdog, serial markers, unit tests (templates) |
@@ -117,7 +131,14 @@ Tested know-how lives in `.claude/skills/`. Each agent file lists the skills it 
 | `android-capacitor` | Android app via Capacitor: static-export rules, plugins, permissions, CI APK, signing, Play release |
 | `ui-quality` | Visual direction, ISA-101 HMI principles, banned patterns, control states, gallery, screenshot script, visual review |
 
-When a project reveals a gap or an error in a skill, fix the skill in the same PR so the next project benefits.
+When a project reveals a gap or an error in a skill, fix the skill in the same PR and add a row to `docs/lessons.md`, so the next project benefits.
+
+## Commands
+
+- `/new-project <idea>` — start with discovery
+- `/bug <description>` — failing test first, smallest fix, full suite green
+- `/change <request>` — impact analysis and approval before code
+- `/status` — one-screen Arabic status
 
 ## Delegation brief template
 

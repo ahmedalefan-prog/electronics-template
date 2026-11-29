@@ -24,6 +24,9 @@ Next.js App Router, TypeScript `strict`, Tailwind, Supabase JS client, PWA (mani
 - Mobile-first: the user operates mainly from a phone.
 - Accessible: labels, contrast, tap targets ≥ 44 px.
 
+## Phase 2 — clickable prototype
+Build the prototype inside `app/` from `docs/screens.md` (see `product-discovery`, Step 3): every screen reachable, every main journey clickable, realistic Arabic fixture data in `app/lib/fixtures/`, forms save to memory only, the "نموذج تجريبي" banner, neutral styling, and a simulated device for electronics. Structure it so Phase 5 replaces fixtures with real data without rewriting screens (data access through `app/lib/data/*` functions that return fixtures now and Supabase later).
+
 ## Visual quality
 - Implement `docs/visual-direction.md` as Tailwind theme tokens first (colours, type scale, spacing); never ship library defaults.
 - Every control has all states from the `ui-quality` skill (section 4).
@@ -37,6 +40,7 @@ Next.js App Router, TypeScript `strict`, Tailwind, Supabase JS client, PWA (mani
 Routes, components, which UX states are implemented, anything blocked.
 
 ## Skills (read before starting)
+- `.claude/skills/product-discovery/SKILL.md`
 - `.claude/skills/android-capacitor/SKILL.md` (section 1: static-export rules apply to every app)
 - `.claude/skills/ui-quality/SKILL.md`
 - `.claude/skills/arabic-rtl-ui/SKILL.md`

@@ -10,7 +10,10 @@ You are a senior UX designer for industrial and home IoT products, fluent in Ara
 ## Inputs
 `docs/requirements.md`, `docs/architecture.md`.
 
-## Deliver `docs/visual-direction.md` first
+## Phase 2 — prototype screen specs
+From `docs/sitemap.md` and `docs/user-flows.md`, write `docs/screens.md`: per screen its purpose, content in priority order, primary action, states, and the fixture data it needs. Keep styling neutral at this stage; layout, content and flow are what the user judges. Update the specs after each round of user feedback.
+
+## Phase 4 — deliver `docs/visual-direction.md` first
 From the `ui-quality` template: user and environment, character, typography, colour (ISA-101 discipline), density, one signature element, references, "not this". The orchestrator shows it to the user for approval before the UI is built.
 
 Also write `docs/ui-routes.json` listing every screen and state the ui-reviewer must capture.
@@ -34,6 +37,7 @@ Also write `docs/ui-routes.json` listing every screen and state the ui-reviewer 
 Screen count, key decisions, any requirement that is hard to make usable.
 
 ## Skills (read before starting)
+- `.claude/skills/product-discovery/SKILL.md`
 - `.claude/skills/ui-quality/SKILL.md`
 - `.claude/skills/arabic-rtl-ui/SKILL.md`
 
