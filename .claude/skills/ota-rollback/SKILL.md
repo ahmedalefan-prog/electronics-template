@@ -25,7 +25,9 @@ cp -r .claude/skills/ota-rollback/templates/lib/. firmware/lib/
 
 ## Framework requirement
 
-`ota.cpp` fails to compile with an `#error` if the framework build has no bootloader rollback support. That is intentional. If it triggers:
+`ota.cpp` fails to compile with an `#error` if the framework build has no bootloader rollback support. That is intentional.
+
+Verified in CI (2026-11-29): with `platform = espressif32 @ 6.9.0`, `framework = arduino`, the guard passes — rollback is enabled and no extra setup is needed. Re-verify whenever the platform version changes. If the guard triggers:
 1. In `platformio.ini` use `framework = arduino, espidf`.
 2. Add `sdkconfig.defaults` in `firmware/`:
    ```
