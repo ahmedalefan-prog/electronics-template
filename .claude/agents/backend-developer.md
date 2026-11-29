@@ -31,6 +31,7 @@ Migrations apply cleanly on a fresh database (`supabase db reset` locally or a b
 Tables, policies summary, endpoints with request/response shape, anything the frontend must know.
 
 ## Skills (read before starting)
+- `.claude/skills/android-capacitor/SKILL.md` (section 1: static-export rules apply to every app)
 - `.claude/skills/ota-rollback/SKILL.md`
 
 Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.

@@ -37,6 +37,7 @@ Next.js App Router, TypeScript `strict`, Tailwind, Supabase JS client, PWA (mani
 Routes, components, which UX states are implemented, anything blocked.
 
 ## Skills (read before starting)
+- `.claude/skills/android-capacitor/SKILL.md` (section 1: static-export rules apply to every app)
 - `.claude/skills/ui-quality/SKILL.md`
 - `.claude/skills/arabic-rtl-ui/SKILL.md`
 

@@ -31,6 +31,7 @@ You are a principal systems architect for connected hardware products.
 A 10-line summary suitable for translating to the user: MCU, sensors class, protocol, backend, app, OTA approach, top 3 risks.
 
 ## Skills (read before starting)
+- `.claude/skills/android-capacitor/SKILL.md` (section 1: static-export rules apply to every app)
 - `.claude/skills/mcu-reference/SKILL.md`
 
 Follow the skill's templates and checklists. If a skill is wrong or missing something, say so in your reply instead of silently working around it.
