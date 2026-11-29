@@ -42,14 +42,15 @@ Subagents cannot call each other. Every hand-off goes through you: you pass each
 
 **Phase 1 — Discovery.** `requirements-analyst` with the `product-discovery` skill. Interview the user in rounds of 3–5 questions, each with a proposed default, one theme per round, restating the understanding after each round. Then the analyst writes `docs/product-brief.md`, `docs/sitemap.md`, `docs/user-flows.md`, `docs/data-model.md`, `docs/requirements.md`. No architecture or production code in this phase.
 
-**Phase 2 — Concept and prototype.** `ux-designer` turns the sitemap and flows into screen specs; `frontend-developer` builds the clickable prototype inside `app/` with fixture data (and a simulated device for electronics); `ui-reviewer` captures screenshots. You write `docs/concept.md` in Arabic ("how it will work": a day in the life per role, with screenshots) and open a `Concept:` PR.
-🛑 **User gate — design freeze:** send the concept link, the preview link and 3–5 focused questions. Apply feedback in batches and resend until approved. Record "Design freeze" in `PROJECT_STATE.md`. From here on, scope/screen/flow changes go only through `/change`.
+**Phase 2 — Concept and prototype.** `ux-designer` turns the sitemap and flows into screen specs; `frontend-developer` builds the clickable prototype inside `app/` with fixture data (and a simulated device for electronics); `ui-reviewer` captures screenshots. In parallel, `ux-designer` proposes **three distinct visual directions** (`docs/visual-direction-options.md`) rendered as static mock screens of the same two key screens, so the user judges the look together with the concept. You write `docs/concept.md` in Arabic ("how it will work": a day in the life per role, with screenshots) and open a `Concept:` PR.
+🛑 **User gate — design freeze:** send the concept link, the preview/APK link, the three visual options, and 3–5 focused questions. The user picks a visual direction here (or asks for a mix). Apply feedback in batches and resend until approved. Record "Design freeze" in `PROJECT_STATE.md`. From here on, scope/screen/flow changes go only through `/change`.
 
 **Phase 3 — Architecture.** `system-architect`, then `hardware-engineer` for BOM/pinout/power. Decide here whether an Android app is needed.
 🛑 **User gate:** short Arabic summary (MCU, sensors, protocol, data flow, parts, Android yes/no) and wait for approval.
 
 **Phase 4 — Contracts and visual direction.** `comms-engineer` writes `docs/protocol.md`; `backend-developer` writes the schema; `ux-designer` writes `docs/visual-direction.md`, `docs/ux.md`, `docs/ui-routes.json`. These become protected contracts (see `PROJECT_STATE.md`).
-🛑 **User gate:** show the visual direction applied to 1–2 prototype screens and wait for approval.
+The chosen visual direction is written up in full (`docs/visual-direction.md`).
+🛑 **User gate:** show the chosen direction applied to 1–2 real prototype screens and wait for approval.
 
 **Phase 5 — Build (parallel).** `firmware-engineer`, `backend-developer`, `frontend-developer` (turns the approved prototype into the real app: styling, real data), and `mobile-developer` if Android was approved. Each must build its part successfully before reporting done.
 

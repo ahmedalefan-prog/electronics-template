@@ -45,6 +45,8 @@ The prototype is built **inside `app/`** as real Next.js routes with fixture dat
 
 Then the ui-reviewer captures screenshots of every screen (`reports/screenshots/index.md`).
 
+**Visual options in the same round (ux-designer):** three genuinely different visual directions in `docs/visual-direction-options.md` (character, typography, colour tokens, signature element, trade-off), each rendered as static HTML mocks of the same two key screens with the same content (`reports/visual-options/`). Users judge "how it works" and "how it looks" together; showing only a neutral prototype makes the work feel unfinished (lesson from online-store, 2026-11-29).
+
 ## Step 4 — Project concept for the user (orchestrator)
 
 Write `docs/concept.md` from `templates/concept.md`, **in Arabic**, readable on a phone in under 5 minutes:
