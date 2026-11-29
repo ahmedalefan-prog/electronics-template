@@ -18,10 +18,11 @@
   }
 }
 
-/* Safe areas: Capacitor injects --safe-area-inset-*; browsers use env(). */
+/* Safe areas: Capacitor injects --safe-area-inset-*; browsers use env().
+   Inset PLUS breathing room: max() left content touching the status bar on a real phone (2026-11-29). */
 @utility pt-safe {
-  padding-top: max(1rem, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
 }
 @utility pb-safe {
-  padding-bottom: max(1rem, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  padding-bottom: calc(1rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
 }
